@@ -118,7 +118,8 @@ if (isset($_POST['submit-checkout'])) {
         </div>';
     
         $mail->sendMail($title, $content, $email_kh);
-    
+
+
 
 
     unset($_SESSION['cart']);

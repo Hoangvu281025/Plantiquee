@@ -15,7 +15,7 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false,
     ]);
-    echo "Ket noi thanh cong!";
+
 } catch (PDOException $e) {
     die("Loi ket noi: " . $e->getMessage());
 }

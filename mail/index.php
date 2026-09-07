@@ -13,7 +13,7 @@ use PHPMailer\PHPMailer\Exception;
 
 class Mailer{
     public function sendMail($title,$content,$addressMail){
-
+    $config = require __DIR__ . '../../include/env.php';
 
 //Create an instance; passing `true` enables exceptions
     $mail = new PHPMailer(true);
@@ -23,26 +23,19 @@ class Mailer{
             // $mail->SMTPDebug = 2;// SMTP::DEBUG_SERVER;                      //Enable verbose debug output
             $mail->isSMTP(); 
             $mail-> CharSet = "utf-8";                                //Send using SMTP
-            $mail->Host       = 'plantiquee.id.vn';                     //Set the SMTP server to send through
+            $mail->Host       = $config['mail_host'];                   //Set the SMTP server to send through
             $mail->SMTPAuth   = true;                                   //Enable SMTP authentication
-            $mail->Username   = 'hoangvu2810@plantiquee.id.vn';                     //SMTP username
-            $mail->Password   = '2810281020052005';                               //SMTP password
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;            //Enable implicit TLS encryption
-            $mail->Port       = 465;                                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
+            $mail->Username   = $config['mail_user'];
+            $mail->Password   = $config['mail_pass'];                            //SMTP password
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;            //Enable implicit TLS encryption
+            $mail->Port       = $config['mail_port'];                    //TCP port to connect to; use 587 if you have set `SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS`
 
             //Recipients
-            $mail->setFrom('hoangvu2810@plantiquee.id.vn', 'Plantiquee_Bot');
+            $mail->setFrom($config['mail_user'], $config['mail_from_name']);
             $mail->addAddress($addressMail);     //Add a recipient
-            // $mail->addAddress('ellen@example.com');               //Name is optional
-            // $mail->addReplyTo('info@example.com', 'Information');
-            // $mail->addCC('cc@example.com');
-            // $mail->addBCC('bcc@example.com');
+         
 
-            // //Attachments
-            // $mail->addAttachment('/var/tmp/file.tar.gz');         //Add attachments
-            // $mail->addAttachment('/tmp/image.jpg', 'new.jpg');    //Optional name
-
-            //Content
+          
             $mail->isHTML(true);                                  //Set email format to HTML
             $mail->Subject = $title;
             $mail->Body    = $content;
